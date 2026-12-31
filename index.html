@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safina Groceries and Eggs</title>
+  <style>
+    :root {
+      --bg: #faf6eb;
+      --card: #ffffff;
+      --ink: #221e18;
+      --muted: #6f6658;
+      --hero-top: #f5b924;
+      --hero-bottom: #e7a211;
+      --accent: #d98c00;
+      --accent-soft: #fff2cf;
+      --border: #ede3cb;
+      --wa: #22c55e;
+      --wa-dark: #16a34a;
+      --icon-bg: #fff3d2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Nastaliq Urdu", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 104px;
+    }
+
+    body.is-404 {
+      background: #ffffff;
+      padding-bottom: 0;
+    }
+
+    body.is-404 > :not(#error404Page) {
+      display: none !important;
+    }
+
+    .error-404-page {
+      display: none;
+      min-height: 100vh;
+      background: #ffffff;
+      color: #111827;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    body.is-404 .error-404-page {
+      display: flex;
+    }
+
+    .error-404-box { max-width: 440px; width: 100%; }
+    .error-404-code { margin: 0; font-size: 3.5rem; font-weight: 700; line-height: 1; color: #111827; }
+    .error-404-title { margin: 12px 0 8px; font-size: 1.35rem; font-weight: 600; color: #1f2937; }
+    .error-404-desc { margin: 0; font-size: 0.98rem; color: #6b7280; }
+
+    .wrap { max-width: 680px; margin: 0 auto; padding: 0 14px; }
+
+    .hero {
+      background: linear-gradient(180deg, var(--hero-top), var(--hero-bottom));
+      border-radius: 0 0 30px 30px;
+      padding: 28px 20px 30px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(173, 121, 10, 0.14);
+    }
+
+    .hero h1 {
+      margin: 10px 0 4px;
+      font-size: 1.72rem;
+      font-weight: 800;
+      color: #211d16;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 1.02rem;
+      color: #3a311e;
+      font-weight: 500;
+    }
+
+    .controls {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-left: 4px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.96rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-box input:focus { border-color: var(--accent); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      background: var(--hero-top);
+      border-color: var(--hero-bottom);
+      color: #211d16;
+    }
+
+    main { margin-top: 18px; }
+
+    .category-section { margin-bottom: 22px; }
+
+    .category-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0 4px 6px;
+      margin-bottom: 10px;
+    }
+
+    .category-title h2 {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .urdu-label { font-size: 0.98rem; color: var(--muted); direction: rtl; }
+
+    .list-stack { display: flex; flex-direction: column; gap: 12px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(45, 36, 15, 0.05);
+    }
+
+    .card-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
+
+    .thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--icon-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .item-en { font-weight: 700; font-size: 1.08rem; line-height: 1.2; color: var(--ink); }
+    .item-sub { font-size: 0.84rem; color: var(--muted); margin-top: 3px; }
+    .item-ur { color: #8b5a00; direction: rtl; unicode-bidi: isolate; }
+
+    .card-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .wa-item-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      border: none;
+      background: var(--wa);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .wa-item-btn:hover { background: var(--wa-dark); }
+
+    .add-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 2px 6px;
+    }
+
+    .qty-box button {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: none;
+      background: var(--card);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-box span { min-width: 16px; text-align: center; font-weight: 800; font-size: 0.88rem; }
+
+    .order-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      z-index: 30;
+    }
+
+    .order-bar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .order-summary strong { display: block; font-size: 0.95rem; }
+    .order-summary span { font-size: 0.8rem; color: var(--muted); }
+
+    .bar-btns { display: flex; gap: 8px; }
+
+    .btn-secondary {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn-wa {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--wa);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 20, 12, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 40;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border-radius: 22px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .modal h3 { margin: 0 0 12px; }
+
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .modal label { display: block; font-size: 0.88rem; margin-top: 12px; font-weight: 600; }
+    .modal input, .modal textarea {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+    }
+
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+
+    footer {
+      margin: 26px 0 12px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    @media (max-width: 540px) {
+      .card { flex-direction: column; align-items: stretch; }
+      .card-actions { justify-content: space-between; }
+      .wa-item-btn { flex: 1; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="error-404-page" id="error404Page" aria-live="assertive">
+    <div class="error-404-box">
+      <h1 class="error-404-code">404</h1>
+      <h2 class="error-404-title">Error 404 — Page Not Found</h2>
+      <p class="error-404-desc">The requested page could not be found.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <svg viewBox="0 0 64 80" width="50" height="62" aria-hidden="true">
+        <path d="M32 4C18 22 8 39 8 53c0 14.4 10.7 23 24 23s24-8.6 24-23C56 39 46 22 32 4z" fill="#e89a5c" stroke="#c8793e" stroke-width="2.5"/>
+        <circle cx="22" cy="46" r="1.8" fill="#b86b32"/>
+        <circle cx="39" cy="34" r="1.6" fill="#b86b32"/>
+        <circle cx="41" cy="56" r="1.9" fill="#b86b32"/>
+      </svg>
+      <h1>Safina Groceries and Eggs</h1>
+      <p>Our Items</p>
+    </header>
+
+    <div class="controls">
+      <div class="kicker">Items</div>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Search items in English or Urdu..." />
+      </div>
+      <div class="tabs" id="categoryTabs"></div>
+    </div>
+
+    <main id="catalogContainer"></main>
+
+    <footer>&copy; Safina Groceries and Eggs</footer>
+  </div>
+
+  <div class="order-bar">
+    <div class="order-bar-inner">
+      <div class="order-summary">
+        <strong id="summaryCount">0 items selected</strong>
+        <span id="summaryHint">Tap + to add multiple items</span>
+      </div>
+      <div class="bar-btns">
+        <button class="btn-secondary" id="openListBtn" type="button">View List</button>
+        <button class="btn-wa" id="sendWaBtn" type="button">Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="listModal">
+    <div class="modal">
+      <h3>Your Order List</h3>
+      <div id="modalItems"></div>
+      <label for="customerName">Customer Name (Optional)</label>
+      <input id="customerName" type="text" placeholder="Your name" />
+      <label for="customerAddress">Delivery Address / Area (Optional)</label>
+      <textarea id="customerAddress" rows="2" placeholder="House/Street/Area"></textarea>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="clearListBtn" type="button">Clear</button>
+        <button class="btn-secondary" id="closeModalBtn" type="button">Close</button>
+        <button class="btn-wa" id="modalSendBtn" type="button">Send on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "923152552110";
+    const EXPIRY_DATE = "2027-01-31T23:59:59";
+
+    const PAGE_EXPIRED = Date.now() >= new Date(EXPIRY_DATE).getTime();
+    if (PAGE_EXPIRED) {
+      document.title = "Error 404 — Page Not Found";
+      document.body.classList.add("is-404");
+    }
+
+    const WA_ICON_SVG = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
+
+    function getCategoryIcon(catId) {
+      if (catId === "eggs") {
+        return `<svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><path d="M20 5C13 14 9 22 9 28c0 6.2 4.8 9.5 11 9.5s11-3.3 11-9.5c0-6-4-14-11-23z" fill="#e89a5c" stroke="#c8793e" stroke-width="1.8"/></svg>`;
+      }
+      if (catId === "cleaning") {
+        return `<svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><rect x="14" y="5" width="12" height="5" rx="2" fill="#2596be"/><path d="M13 12h14l3 6v15a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V18l3-6z" fill="#67c5e3" stroke="#2596be" stroke-width="1.6"/></svg>`;
+      }
+      return `<svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><path d="M26 7c-7 2-14 11-16 21l6 4c6-8 10-16 10-25z" fill="#e14b32"/><path d="M26 7c2 2 3 4 3 7" stroke="#2e8b57" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>`;
+    }
+
+    const CATEGORIES = [
+      {
+        id: "eggs", en: "Fresh Eggs", ur: "تازہ انڈے",
+        items: [
+          { id: "eggs-half", en: "Eggs (Half Dozen)", ur: "انڈے (آدھا درجن)", pack: "6 pcs" },
+          { id: "eggs-dozen", en: "Eggs (1 Dozen)", ur: "انڈے (1 درجن)", pack: "12 pcs" }
+        ]
+      },
+      {
+        id: "whole-spices", en: "Whole Spices", ur: "ثابت مصالحے",
+        items: [
+          { id: "cinnamon", en: "Cinnamon", ur: "دار چینی", pack: "125g" },
+          { id: "ceylon-cinnamon", en: "Ceylon Cinnamon", ur: "دار چینی سیلون", pack: "50g" },
+          { id: "green-cardamom", en: "Green Cardamom", ur: "ہری الائچی", pack: "20g" },
+          { id: "black-cardamom", en: "Black Cardamom (India)", ur: "کالی الائچی", pack: "20g" },
+          { id: "mace", en: "Mace", ur: "جاونتری", pack: "10g" },
+          { id: "nutmeg", en: "Nutmeg", ur: "جائفل مغز", pack: "25g" },
+          { id: "cloves", en: "Cloves", ur: "لونگ", pack: "25g" },
+          { id: "star-anise", en: "Star Anise", ur: "بادیان کے پھول", pack: "50g" },
+          { id: "bay-leaves", en: "Bay Leaves", ur: "تیز پات", pack: "50g" },
+          { id: "fennel", en: "Fennel Seeds", ur: "سونف", pack: "125g" },
+          { id: "black-cumin", en: "Black Cumin Seeds", ur: "کالا زیرہ", pack: "125g" },
+          { id: "white-cumin-dt", en: "White Cumin Seeds (Double Tube)", ur: "سفید زیرہ ڈبل ٹیوب", pack: "125g" },
+          { id: "whole-coriander", en: "Whole Coriander", ur: "ثابت دھنیا", pack: "125g" },
+          { id: "whole-round-chili", en: "Whole Round Red Chili", ur: "ثابت گول مرچ", pack: "125g" },
+          { id: "whole-black-pepper", en: "Whole Black Pepper", ur: "کالی مرچ", pack: "125g" },
+          { id: "whole-white-pepper", en: "Whole White Pepper", ur: "سفید مرچ", pack: "125g" },
+          { id: "carom-seeds", en: "Carom Seeds", ur: "اجوائن", pack: "125g" },
+          { id: "fenugreek-seeds", en: "Fenugreek Seeds", ur: "میتھی دانہ", pack: "125g" },
+          { id: "mustard-seeds", en: "Mustard Seeds", ur: "رائی دانہ", pack: "125g" }
+        ]
+      },
+      {
+        id: "powder-spices", en: "Powdered Spices", ur: "پسے ہوئے مصالحے",
+        items: [
+          { id: "cumin-powder", en: "White Cumin Powder", ur: "سفید زیرہ پاؤڈر", pack: "125g" },
+          { id: "coriander-powder", en: "Coriander Powder", ur: "دھنیا پاؤڈر", pack: "125g" },
+          { id: "turmeric-powder", en: "Pure Turmeric Powder", ur: "خالص ہلدی پاؤڈر", pack: "125g" },
+          { id: "chili-mix-powder", en: "Red Chili Powder (Kashmiri + Spicy)", ur: "لال مرچ پاؤڈر", pack: "125g" },
+          { id: "spicy-chili-powder", en: "Spicy Red Chili Powder", ur: "تیز لال مرچ پاؤڈر", pack: "125g" },
+          { id: "kashmiri-chili-powder", en: "Kashmiri Chili Powder", ur: "کشمیری مرچ پاؤڈر", pack: "125g" },
+          { id: "crushed-chili", en: "Crushed Red Chili", ur: "کٹر لال مرچ", pack: "125g" },
+          { id: "black-pepper-powder", en: "Black Pepper Powder", ur: "کالی مرچ پاؤڈر", pack: "125g" },
+          { id: "garam-masala", en: "Garam Masala Powder", ur: "گرم مصالحہ پاؤڈر", pack: "125g" },
+          { id: "ginger-powder", en: "Ginger Powder", ur: "ادرک پاؤڈر", pack: "125g" },
+          { id: "amchur-powder", en: "Mango Powder (Amchur)", ur: "آم چور پاؤڈر", pack: "125g" },
+          { id: "chicken-powder", en: "Chicken Powder", ur: "چکن پاؤڈر", pack: "125g" },
+          { id: "tatri-powder", en: "Citric Acid Powder (Tatri)", ur: "ٹاٹری پاؤڈر", pack: "125g" }
+        ]
+      },
+      {
+        id: "recipe-mixes", en: "Recipe Mixes", ur: "ریسیپی مصالحے",
+        items: [
+          { id: "salan-masala", en: "Salan Masala", ur: "سالن مصالحہ", pack: "125g" },
+          { id: "bombay-biryani", en: "Bombay Biryani Masala", ur: "بمبئی بریانی مصالحہ", pack: "125g" },
+          { id: "pulao-masala", en: "Pulao Masala", ur: "پلاؤ مصالحہ", pack: "125g" },
+          { id: "qorma-masala", en: "Qorma Masala", ur: "قورمہ مصالحہ", pack: "125g" },
+          { id: "nihari-masala", en: "Nihari Masala", ur: "نہاری مصالحہ", pack: "125g" },
+          { id: "haleem-masala", en: "Haleem Masala", ur: "حلیم مصالحہ", pack: "125g" },
+          { id: "karahi-masala", en: "Karahi Gosht Masala", ur: "کڑاہی گوشت مصالحہ", pack: "125g" },
+          { id: "tandoori-masala", en: "Tandoori Masala", ur: "تندوری مصالحہ", pack: "125g" },
+          { id: "dum-qeema", en: "Dum Qeema Masala", ur: "دم قیمہ", pack: "125g" },
+          { id: "tikka-boti", en: "Tikka Boti Masala", ur: "تکہ بوٹی مصالحہ", pack: "125g" },
+          { id: "seekh-kabab", en: "Seekh Kabab Masala", ur: "سیخ کباب مصالحہ", pack: "125g" },
+          { id: "pav-bhaji", en: "Pav Bhaji / Sabzi Masala", ur: "سبزی مصالحہ", pack: "125g" },
+          { id: "bhuna-masala", en: "Bhuna Masala", ur: "بھونا مصالحہ", pack: "125g" },
+          { id: "chaat-masala", en: "Chaat Masala", ur: "چاٹ مصالحہ", pack: "125g" }
+        ]
+      },
+      {
+        id: "seeds-kitchen", en: "Seeds & Herbs", ur: "بیج اور دیگر اشیاء",
+        items: [
+          { id: "kalonji", en: "Black Seeds (Kalonji)", ur: "کلونجی", pack: "125g" },
+          { id: "chia-seeds", en: "Chia Seeds", ur: "چیا کے بیج", pack: "125g" },
+          { id: "flax-seeds", en: "Flax Seeds (Alsi)", ur: "السی کا بیج", pack: "125g" },
+          { id: "pumpkin-seeds", en: "Pumpkin Seeds", ur: "کدو کے بیج", pack: "125g" },
+          { id: "basil-seeds", en: "Basil Seeds", ur: "تخم بلنگا", pack: "125g" },
+          { id: "psyllium-husk", en: "Psyllium Husk", ur: "اسپغول بھوسی", pack: "125g" },
+          { id: "kasuri-methi", en: "Dried Fenugreek Leaves", ur: "قصوری میتھی", pack: "125g" },
+          { id: "fried-onion", en: "Pure Fried Onion", ur: "خالص تلی پیاز", pack: "250g" },
+          { id: "aloo-bukhara", en: "Biryani Dried Plums", ur: "آلو بخارہ", pack: "125g" },
+          { id: "zarda-color", en: "Zarda Food Color 216", ur: "زردہ کلر 216", pack: "50g" }
+        ]
+      },
+      {
+        id: "cleaning", en: "Cleaning Supplies", ur: "صفائی کا سامان",
+        items: [
+          { id: "handwash", en: "Handwash", ur: "ہینڈ واش", pack: "Standard" },
+          { id: "dishwash", en: "Dishwash", ur: "ڈش واش", pack: "Standard" },
+          { id: "white-phenyl", en: "White Phenyl", ur: "وائٹ فینائل", pack: "Standard" },
+          { id: "mop-lotion", en: "Mop Lotion", ur: "موپ لوشن", pack: "Standard" },
+          { id: "floor-shampoo", en: "Floor Shampoo", ur: "فلور شیمپو", pack: "Standard" },
+          { id: "super-bleach", en: "Super Bleach", ur: "سپر بلیچ", pack: "Standard" },
+          { id: "yellow-bleach", en: "Yellow Bleach", ur: "یلو بلیچ", pack: "Standard" },
+          { id: "sweep", en: "Sweep", ur: "سویپ", pack: "Standard" },
+          { id: "harpic", en: "Harpic", ur: "ہارپک", pack: "Standard" },
+          { id: "fabric-conditioner", en: "Fabric Conditioner", ur: "فیبرک کنڈیشنر", pack: "Standard" },
+          { id: "toilet-expert", en: "Toilet Expert", ur: "ٹوائلٹ ایکسپرٹ", pack: "Standard" },
+          { id: "green-shine", en: "Green Shine", ur: "گرین شائن", pack: "Standard" },
+          { id: "blue-super-shine", en: "Blue Super Shine", ur: "بلیو سپر شائن", pack: "Standard" }
+        ]
+      }
+    ];
+
+    const cart = {};
+    let activeCategory = "all";
+    let searchQuery = "";
+    const itemLookup = {};
+    CATEGORIES.forEach(c => c.items.forEach(i => { itemLookup[i.id] = i; }));
+
+    function renderTabs() {
+      const el = document.getElementById("categoryTabs");
+      el.innerHTML = `<button class="tab ${activeCategory === "all" ? "active" : ""}" data-cat="all">All</button>` +
+        CATEGORIES.map(c => `<button class="tab ${activeCategory === c.id ? "active" : ""}" data-cat="${c.id}">${c.en}</button>`).join("");
+      el.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.cat;
+        renderTabs();
+        renderCatalog();
+      }));
+    }
+
+    function renderCatalog() {
+      const q = searchQuery.trim().toLowerCase();
+      const html = CATEGORIES
+        .filter(c => activeCategory === "all" || c.id === activeCategory)
+        .map(cat => {
+          const items = cat.items.filter(i => !q || i.en.toLowerCase().includes(q) || i.ur.includes(q));
+          if (!items.length) return "";
+          const cards = items.map(item => {
+            const qty = cart[item.id]?.qty || 0;
+            const qtyUi = qty === 0
+              ? `<button class="add-pill" type="button" onclick="changeQty('${item.id}', 1)" title="Add to list">+</button>`
+              : `<div class="qty-box"><button type="button" onclick="changeQty('${item.id}', -1)">-</button><span>${qty}</span><button type="button" onclick="changeQty('${item.id}', 1)">+</button></div>`;
+            return `
+              <div class="card">
+                <div class="card-left">
+                  <div class="thumb">${getCategoryIcon(cat.id)}</div>
+                  <div>
+                    <div class="item-en">${item.en}</div>
+                    <div class="item-sub">${item.pack} &middot; <span class="item-ur">${item.ur}</span></div>
+                  </div>
+                </div>
+                <div class="card-actions">
+                  ${qtyUi}
+                  <button class="wa-item-btn" type="button" onclick="orderSingleItem('${item.id}')">${WA_ICON_SVG}<span>Order on WhatsApp</span></button>
+                </div>
+              </div>
+            `;
+          }).join("");
+          return `<section class="category-section"><div class="category-title"><h2>${cat.en}</h2><span class="urdu-label">${cat.ur}</span></div><div class="list-stack">${cards}</div></section>`;
+        }).join("");
+      document.getElementById("catalogContainer").innerHTML = html || `<p style="color:var(--muted);">No matching items found.</p>`;
+    }
+
+    window.changeQty = function(id, delta) {
+      if (PAGE_EXPIRED) return;
+      const item = itemLookup[id];
+      if (!item) return;
+      const next = (cart[id]?.qty || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = { item, qty: next };
+      renderCatalog();
+      updateSummary();
+      if (document.getElementById("listModal").classList.contains("open")) renderModalItems();
+    };
+
+    window.orderSingleItem = function(id) {
+      if (PAGE_EXPIRED) return;
+      const item = itemLookup[id];
+      if (!item) return;
+      const qty = cart[id]?.qty || 1;
+      const msg = `Assalam-o-Alaikum *Safina Groceries and Eggs*,\nI would like to order:\n1. ${item.en} (${item.ur}) - ${item.pack} x ${qty}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    };
+
+    function updateSummary() {
+      const entries = Object.values(cart);
+      const totalQty = entries.reduce((s, e) => s + e.qty, 0);
+      document.getElementById("summaryCount").textContent = `${entries.length} item${entries.length === 1 ? "" : "s"} (${totalQty} qty)`;
+      document.getElementById("summaryHint").textContent = entries.length ? "Ready to send on WhatsApp" : "Tap + to add multiple items";
+    }
+
+    function renderModalItems() {
+      const entries = Object.values(cart);
+      const box = document.getElementById("modalItems");
+      if (!entries.length) { box.innerHTML = `<p style="color:var(--muted);">Your list is empty.</p>`; return; }
+      box.innerHTML = entries.map(({ item, qty }) => `
+        <div class="list-row">
+          <div><strong>${item.en}</strong><div style="font-size:0.85rem;color:var(--muted);">${item.ur} &middot; ${item.pack}</div></div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button class="btn-secondary" style="padding:3px 9px;" onclick="changeQty('${item.id}', -1)">-</button>
+            <strong>${qty}</strong>
+            <button class="btn-secondary" style="padding:3px 9px;" onclick="changeQty('${item.id}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function sendWhatsAppOrder() {
+      if (PAGE_EXPIRED) return;
+      const entries = Object.values(cart);
+      if (!entries.length) { alert("Please add at least one item first."); return; }
+      const name = document.getElementById("customerName").value.trim();
+      const address = document.getElementById("customerAddress").value.trim();
+      const lines = ["Assalam-o-Alaikum *Safina Groceries and Eggs*,", "I would like to order:", ""];
+      entries.forEach(({ item, qty }, i) => lines.push(`${i + 1}. ${item.en} (${item.ur}) - ${item.pack} x ${qty}`));
+      if (name) lines.push("", `Name: ${name}`);
+      if (address) lines.push(`Address: ${address}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value; renderCatalog(); });
+    document.getElementById("openListBtn").addEventListener("click", () => { if (!PAGE_EXPIRED) { renderModalItems(); document.getElementById("listModal").classList.add("open"); } });
+    document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("listModal").classList.remove("open"));
+    document.getElementById("clearListBtn").addEventListener("click", () => { Object.keys(cart).forEach(k => delete cart[k]); renderCatalog(); renderModalItems(); updateSummary(); });
+    document.getElementById("sendWaBtn").addEventListener("click", sendWhatsAppOrder);
+    document.getElementById("modalSendBtn").addEventListener("click", sendWhatsAppOrder);
+
+    if (!PAGE_EXPIRED) { renderTabs(); renderCatalog(); updateSummary(); }
+  </script>
+</body>
+</html>
